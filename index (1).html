@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temperature Converter</title>
+  <style>* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  text-align: center;
+  width: 320px;
+}
+
+h1 {
+  margin-bottom: 20px;
+  color: #0072ff;
+}
+
+.converter-box input, select, button {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+button {
+  background-color: #0072ff;
+  color: white;
+  cursor: pointer;
+  border: none;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #005ecc;
+}
+
+#result {
+  margin-top: 15px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #222;
+}</style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌡️ Temperature Converter</h1>
+
+    <div class="converter-box">
+      <input type="number" id="tempInput" placeholder="Enter temperature" />
+
+      <select id="unitInput">
+        <option value="C">Celsius (°C)</option>
+        <option value="F">Fahrenheit (°F)</option>
+        <option value="K">Kelvin (K)</option>
+      </select>
+
+      <button onclick="convertTemp()">Convert</button>
+
+      <div id="result"></div>
+    </div>
+  </div>
+
+  <script>
+  function convertTemp() {
+    const tempRaw = document.getElementById("tempInput").value;
+    const temp = parseFloat(tempRaw);
+    const unit = document.getElementById("unitInput").value;
+    const result = document.getElementById("result");
+
+    // Validation
+    if (isNaN(temp)) {
+      result.innerHTML = "❌ Please enter a valid number!";
+      return;
+    }
+
+    let converted = "";
+
+    // Conversion logic
+    switch (unit) {
+      case "C":
+        converted = `${(temp * 9/5 + 32).toFixed(2)} °F (Fahrenheit)<br>${(temp + 273.15).toFixed(2)} K (Kelvin)`;
+        break;
+      case "F":
+        converted = `${(((temp - 32) * 5/9)).toFixed(2)} °C (Celsius)<br>${((((temp - 32) * 5/9) + 273.15)).toFixed(2)} K (Kelvin)`;
+        break;
+      case "K":
+        converted = `${(temp - 273.15).toFixed(2)} °C (Celsius)<br>${(((temp - 273.15) * 9/5 + 32)).toFixed(2)} °F (Fahrenheit)`;
+        break;
+      default:
+        converted = '—';
+    }
+
+    result.innerHTML = `Converted:<br>${converted}`;
+  }
+  </script>
+</body>
+</html>
